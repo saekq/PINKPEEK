@@ -6,7 +6,7 @@ Use Windows x64 with the stable MSVC Rust toolchain, Visual Studio C++ Build Too
 .\build.cmd
 ```
 
-The script isolates Cargo downloads and temporary files under .build for its process, runs tests, builds the release executable, runs its hidden WebView2 smoke test, then assembles PINKPEEK.exe and PINKPEEK-portable.zip. The first compilation needs access to crates.io. The executable loads its logo, fonts, presets and web interface from resources compiled into the binary. The original source PNG must remain at `ui design stuff/newlogo.png` for recompilation.
+The script isolates Cargo downloads and temporary files under `.build` for its process, runs tests, builds the release executable, runs its hidden WebView2 smoke test, then assembles `PINKPEEK.exe` and `PINKPEEK-portable.zip`. The first compilation needs access to crates.io. The executable embeds `assets/logo.png`, the fonts, presets and web interface.
 
 For direct Cargo use, run `cargo test --locked` and `cargo build --release --locked`. The output is `target/release/PINKPEEK.exe`.
 
@@ -24,7 +24,7 @@ npm.cmd install --prefix .build playwright-core@1.66.1
 node tests\ui.cjs
 ```
 
-Inspect the PNGs in .build for the compact layouts in all four languages. The included motion preview was recorded from this browser test interface.
+Inspect the PNGs in `.build` for the compact layouts in all four languages.
 
 The local translation table is `ui/strings.json`. Its columns are English, Hungarian, Japanese and Russian, in that order. The Rust host and desktop UI use the same file. The packaged fonts live in `assets` as WOFF2 subsets. If you add Japanese text, include any new kanji in the font subset too.
 

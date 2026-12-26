@@ -5,8 +5,7 @@
 *.pdb
 /PINKPEEK.exe
 /PINKPEEK-portable.zip
-/ui design stuff/*
-!/ui design stuff/newlogo.png
+*.mp4
 /assets/*.ttf
 /assets/Manrope-LICENSE.txt
 /assets/Barlow-LICENSE.txt

@@ -306,10 +306,10 @@ fn document() -> String {
             ),
         )
         .replace(
-            "../ui design stuff/newlogo.png",
+            "../assets/logo.png",
             &format!(
                 "data:image/png;base64,{}",
-                STANDARD.encode(include_bytes!("../ui design stuff/newlogo.png"))
+                STANDARD.encode(include_bytes!("../assets/logo.png"))
             ),
         )
 }
