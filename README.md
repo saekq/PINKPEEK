@@ -2,6 +2,9 @@
 
 **[Download PINKPEEK 1.1.0 for Windows x64](downloads/PINKPEEK-v1.1.0-windows-x64.zip?raw=true)** | [Build from source](BUILD.md)
 
+> [!WARNING]
+> **Use PINKPEEK at your own risk.** We can’t guarantee that Vanguard won’t flag it. If Riot determines that your use violates its [third-party application policy](https://support.riotgames.com/en-us/riot/events/third-party-applications), your account could be suspended or permanently banned.
+
 ## True stretched setup for VALORANT
 
 ### Before launching VALORANT
