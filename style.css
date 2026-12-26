@@ -1,0 +1,128 @@
+@font-face {
+  font-family: Nunito;
+  font-weight: 200 1000;
+  src: url("Nunito.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --pink: #ff0059;
+  --spring: cubic-bezier(.3,1.55,.46,1);
+  font: 730 16px/1.5 Nunito, "Segoe UI", sans-serif;
+  color: #000;
+  background: #fff;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(18px, 5vw, 56px);
+  background: radial-gradient(circle, #ff00592b 1.65px, transparent 1.9px) center / 20px 20px;
+}
+main {
+  width: min(100%, 816px);
+  padding: clamp(20px, 5vw, 44px);
+  background: white;
+  border: 3px solid;
+  border-radius: 36px;
+  box-shadow: 0 7px;
+  animation: pop .5s var(--spring) both;
+}
+h1,h2,p { margin: 0 }
+header, h1, header a, nav, nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 2px solid;
+}
+h1 {
+  padding-right: 4px;
+  font-size: clamp(1.15rem, 4vw, 1.75rem);
+  font-weight: 1000;
+  letter-spacing: -.05em;
+}
+h1 img { border-radius: 29% }
+.heart { width: .68em; color: var(--pink); transform: rotate(12deg) }
+a { color: inherit; text-underline-offset: .17em }
+header a, nav a { font-weight: 950; text-decoration: none }
+header a { gap: 4px }
+header a:hover { text-decoration: underline }
+a:focus-visible { outline: 3px solid; outline-offset: 6px }
+a svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round }
+header svg.arrow { width: 17px }
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 38px 0 30px;
+}
+section { width: 58% }
+h2 {
+  font-size: clamp(2rem, 5.2vw, 3.05rem);
+  font-weight: 1000;
+  letter-spacing: -.045em;
+  line-height: 1.03;
+  margin-bottom: 18px;
+}
+h2 span { color: var(--pink) }
+kbd {
+  border-radius: 6px;
+  border: 2px solid;
+  box-shadow: 0 2px;
+  padding: 0 4px;
+  font: 980 .86em/1 Nunito, sans-serif;
+}
+.buddy { width: 39%; overflow: visible; transform: rotate(4deg) }
+.pet, .eyes, .glint, .ear { transform-box: fill-box; transform-origin: center }
+.pet, .ear { transform-origin: 50% 100% }
+.eyes { animation: blink 4s infinite }
+.glint { animation: sparkle 2.6s ease infinite }
+.glint.small { animation-delay: -1.3s }
+.buddy:hover .pet { animation: hop .6s ease }
+.buddy:hover .ear { animation: twitch .6s ease }
+nav { gap: 16px }
+nav a {
+  border: 2.5px solid black;
+  box-shadow: 0 4px;
+  border-radius: 17px;
+  padding: 14px 22px;
+  justify-content: center;
+  transition: transform .24s var(--spring), box-shadow .2s ease;
+}
+nav .download { background: var(--pink) }
+nav a:hover { transform: translateY(-4px); box-shadow: 0 8px }
+nav a:active { transform: translateY(3px); box-shadow: 0 1px }
+.meta { margin-top: 16px; font-size: .83rem; font-weight: 850; word-spacing: .16em }
+footer { margin-top: 28px; border-top: 2px dashed; padding-top: 18px; font-size: .85rem }
+footer p + p { margin-top: 7px; font-size: .79rem; font-weight: 650 }
+footer strong { font-weight: 1000 }
+@keyframes pop { from { transform: translateY(8px) scale(.96) } to { transform: none } }
+@keyframes blink { 0%,46%,50%,100% { scale: 1 } 48% { scale: 1 .09 } }
+@keyframes sparkle { 0%,50%,100% { transform: none } 72% { transform: scale(.58) rotate(45deg) } }
+@keyframes hop { 25% { transform: scale(1.05,.88) } 60% { transform: translateY(-14px) rotate(-5deg) } }
+@keyframes twitch { 40% { transform: rotate(17deg) } 72% { transform: rotate(-7deg) } }
+@media (max-width: 680px) {
+  main { max-width: 440px; border-radius: 25px }
+  header { padding-bottom: 14px }
+  h1 { gap: 6px }
+  h1 img { width: 30px; height: 30px }
+  header a { font-size: .87rem }
+  .intro { flex-direction: column-reverse; text-align: center; padding: 18px 0 22px }
+  section, nav a { width: 100% }
+  h2 { font-size: clamp(1.6rem, 7.9vw, 2.35rem); margin-bottom: 12px }
+  .buddy { width: min(55%, 185px) }
+  nav { flex-direction: column; gap: 14px }
+  nav a { padding: 11px 6px; font-size: .95rem }
+  .meta { text-align: center; font-size: .76rem }
+  footer { margin-top: 21px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important }
+}
